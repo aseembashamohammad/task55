@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBazaar | Premium Electronics Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        :root {
+            --primary: #3b82f6; /* Updated blue */
+            --primary-dark: #2563eb;
+            --secondary: #1e293b; /* Darker slate */
+            --accent: #f59e0b;
+            --light: #f1f5f9; /* Slightly darker light */
+            --gray: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Layout Components */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        /* Header Styles */
+        header {
+            background: #ffffff;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .search-form {
+            display: flex;
+            position: relative;
+        }
+
+        .search-form input {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            width: 200px;
+            transition: var(--transition);
+        }
+
+        .search-form input:focus {
+            border-color: var(--primary);
+            outline: none;
+            width: 250px;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.25rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        /* Categories Section */
+        .categories {
+            background-color: #ffffff;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .category-card {
+            position: relative;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        /* Featured Products */
+        .featured-products {
+            background-color: #f8fafc;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-img {
+            height: 200px;
+            width: 100%;
+            object-fit: contain;
+            padding: 1rem;
+            background: #f8fafc;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-rating {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Special Offers */
+        .special-offers {
+            background-color: #ffffff;
+        }
+
+        .offer-banner {
+            background: linear-gradient(to right, #1e293b, #334155);
+            color: white;
+            padding: 3rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .offer-content {
+            max-width: 600px;
+        }
+
+        .offer-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .timer {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .timer-unit {
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .timer-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #e2e8f0;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #f8fafc;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-stats {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card h3 {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: var(--gray);
+        }
+
+        .footer-col a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .offer-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .offer-image {
+                margin-top: 2rem;
+                max-width: 100%;
+            }
+            
+            .timer {
+                justify-content: center;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .search-form input {
+                width: 150px;
+            }
+            
+            .search-form input:focus {
+                width: 150px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-actions {
+                gap: 1rem;
+            }
+            
+            .search-form {
+                display: none;
+            }
+            
+            .hero {
+                padding: 4rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .timer-unit {
+                min-width: 60px;
+                padding: 0.5rem;
+            }
+            
+            .timer-value {
+                font-size: 1.25rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Performance Optimizations */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Lazy loading for images */
+        .lazy {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lazy.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-microchip"></i>
+                <span>TechBazaar</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#featured">Products</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#offers">Deals</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <form class="search-form">
+                    <input type="text" placeholder="Search products...">
+                    <button type="submit" class="btn"><i class="fas fa-search"></i></button>
+                </form>
+                
+                <a href="#" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+                
+                <a href="#"><i class="fas fa-user"></i></a>
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Premium Electronics at Unbeatable Prices</h1>
+            <p>Discover the latest gadgets, smartphones, laptops, and accessories with exclusive discounts and fast shipping.</p>
+            <div class="hero-actions">
+                <a href="#featured" class="btn">Shop Now</a>
+                <a href="#offers" class="btn btn-outline">View Deals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Browse Categories</h2>
+            <div class="categories-grid">
+                <a href="#" class="category-card card">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=400" alt="Smartphones">
+                    <div class="category-overlay">
+                        <h3>Smartphones</h3>
+                        <p>Latest models & accessories</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=400" alt="Laptops">
+                    <div class="category-overlay">
+                        <h3>Laptops & Tablets</h3>
+                        <p>Powerful machines for work & play</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=400" alt="Audio">
+                    <div class="category-overlay">
+                        <h3>Audio & Headphones</h3>
+                        <p>Immersive sound experience</p>
+                    </div>
+                </a>
+                
+                <a href="#" class="category-card card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=400" alt="Wearables">
+                    <div class="category-overlay">
+                        <h3>Wearables</h3>
+                        <p>Smart watches & fitness trackers</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card card">
+                    <img src="https://images.unsplash.com/photo-1598327105854-c8674fadd74e?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=250" alt="Smartphone" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">UltraMax Pro Smartphone</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(128)</span>
+                        </div>
+                        <p class="product-description">6.7" AMOLED display, 128GB storage, 48MP triple camera</p>
+                        <div class="product-price">8,50,000Rs/-</div>
+                        <div class="product-actions">
+                            <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                            <button class="btn btn-outline"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=250" alt="Laptop" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">QuantumBook Pro Laptop</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(94)</span>
+                        </div>
+                        <p class="product-description">15.6" FHD display, Intel i7, 16GB RAM, 512GB SSD</p>
+                        <div class="product-price">2,75,000Rs/-</div>
+                        <div class="product-actions">
+                            <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                            <button class="btn btn-outline"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=250" alt="Headphones" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">SonicBeats Wireless Headphones</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(217)</span>
+                        </div>
+                        <p class="product-description">Active noise cancellation, 30hr battery life, premium sound</p>
+                        <div class="product-price">3,45,745 Rs/-</div>
+                        <div class="product-actions">
+                            <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                            <button class="btn btn-outline"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card card">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=200&w=250" alt="Smart Watch" class="product-img">
+                    <div class="product-info">
+                        <h3 class="product-title">FitSense Pro Smart Watch</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(156)</span>
+                        </div>
+                        <p class="product-description">Health monitoring, GPS, waterproof, 7-day battery</p>
+                        <div class="product-price">1,00,000 Rs/-</div>
+                        <div class="product-actions">
+                            <button class="btn"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                            <button class="btn btn-outline"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers" id="offers">
+        <div class="container">
+            <div class="offer-banner card">
+                <div class="offer-content">
+                    <h2>Summer Sale Extravaganza!</h2>
+                    <p>Get up to 40% off on selected items. Limited time offer. Don't miss out on these incredible deals!</p>
+                    
+                    <div class="timer">
+                        <div class="timer-unit">
+                            <div class="timer-value" id="days">02</div>
+                            <div class="timer-label">Days</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="hours">12</div>
+                            <div class="timer-label">Hours</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="minutes">45</div>
+                            <div class="timer-label">Minutes</div>
+                        </div>
+                        <div class="timer-unit">
+                            <div class="timer-value" id="seconds">30</div>
+                            <div class="timer-label">Seconds</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#" class="btn">Shop the Sale</a>
+                </div>
+                <div class="offer-image">
+                    <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&h=300&w=400" alt="40% Off">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="contact">
+        <div class="container">
+            <h2 class="section-title">Subscribe to Our Newsletter</h2>
+            <p>Get the latest updates on new products, special offers, and tech news delivered straight to your inbox.</p>
+            
+            <form class="newsletter-form">
+                <input type="email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About TechBazaar</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>TechBazaar is your premier destination for cutting-edge electronics and gadgets. Founded in 2015, we've grown to become one of the most trusted online retailers in the tech industry.</p>
+                    <p>Our mission is to provide the latest technology at competitive prices with exceptional customer service. We carefully curate our product selection to ensure we offer only the best and most innovative devices.</p>
+                    <p>With over 500,000 satisfied customers and partnerships with leading brands like Apple, Samsung, Sony, and more, we're committed to delivering an exceptional shopping experience.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h3>500K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>10K+</h3>
+                        <p>Products Available</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>24/7</h3>
+                        <p>Customer Support</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>100%</h3>
+                        <p>Satisfaction Guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>TechBazaar</h3>
+                    <p>Your one-stop destination for premium electronics and gadgets at competitive prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="#">Smartphones</a></li>
+                        <li><a href="#">Laptops & Tablets</a></li>
+                        <li><a href="#">Audio & Headphones</a></li>
+                        <li><a href="#">Wearables</a></li>
+                        <li><a href="#">Accessories</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Refunds</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, San Francisco, CA</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@techbazaar.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 TechBazaar. All rights reserved. | Designed with ❤ for Final Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Performance Optimizations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Countdown timer
+            function updateTimer() {
+                const days = document.getElementById('days');
+                const hours = document.getElementById('hours');
+                const minutes = document.getElementById('minutes');
+                const seconds = document.getElementById('seconds');
+                
+                // Set the date we're counting down to
+                const countDownDate = new Date();
+                countDownDate.setDate(countDownDate.getDate() + 3); // 3 days from now
+                
+                // Update the count down every 1 second
+                const timer = setInterval(function() {
+                    // Get today's date and time
+                    const now = new Date().getTime();
+                    
+                    // Find the distance between now and the count down date
+                    const distance = countDownDate - now;
+                    
+                    // Time calculations for days, hours, minutes and seconds
+                    const daysRem = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hoursRem = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutesRem = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const secondsRem = Math.floor((distance % (1000 * 60)) / 1000);
+                    
+                    // Output the result
+                    days.textContent = daysRem.toString().padStart(2, '0');
+                    hours.textContent = hoursRem.toString().padStart(2, '0');
+                    minutes.textContent = minutesRem.toString().padStart(2, '0');
+                    seconds.textContent = secondsRem.toString().padStart(2, '0');
+                    
+                    // If the count down is over, write some text 
+                    if (distance < 0) {
+                        clearInterval(timer);
+                        days.textContent = '00';
+                        hours.textContent = '00';
+                        minutes.textContent = '00';
+                        seconds.textContent = '00';
+                    }
+                }, 1000);
+            }
+            
+            updateTimer();
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('nav ul');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Cart functionality
+            const addToCartButtons = document.querySelectorAll('.product-actions .btn:first-child');
+            const cartCount = document.querySelector('.cart-count');
+            let count = parseInt(cartCount.textContent);
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    count++;
+                    cartCount.textContent = count;
+                    
+                    // Show feedback to user
+                    const productCard = this.closest('.product-card');
+                    productCard.style.boxShadow = '0 0 0 2px var(--success)';
+                    setTimeout(() => {
+                        productCard.style.boxShadow = '';
+                    }, 1000);
+                    
+                    // Show notification
+                    const notification = document.createElement('div');
+                    notification.textContent = 'Item added to cart!';
+                    notification.style.position = 'fixed';
+                    notification.style.bottom = '20px';
+                    notification.style.right = '20px';
+                    notification.style.backgroundColor = 'var(--success)';
+                    notification.style.color = 'white';
+                    notification.style.padding = '10px 20px';
+                    notification.style.borderRadius = '4px';
+                    notification.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                    notification.style.zIndex = '1000';
+                    document.body.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 3000);
+                });
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                alert(Thank you for subscribing with: ${emailInput.value});
+                emailInput.value = '';
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Performance monitoring
+            window.addEventListener('load', function() {
+                const loadTime = window.performance.timing.domContentLoadedEventEnd - window.performance.timing.navigationStart;
+                console.log(Page loaded in ${loadTime}ms);
+            });
+        });
+    </script>
+</body>
+</html>
